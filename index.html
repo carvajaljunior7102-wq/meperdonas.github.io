@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>¿Me perdonas? 🥺</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #ffe2f3 0, #ffc8e5 25%, #ff9ac9 55%, #ff6fae 80%, #ff4b9f 100%);
+      overflow: hidden;
+    }
+
+    .overlay-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(255,255,255,0.2) 0 8px, transparent 9px),
+        radial-gradient(circle at 80% 70%, rgba(255,255,255,0.18) 0 7px, transparent 8px),
+        radial-gradient(circle at 50% 10%, rgba(255,255,255,0.15) 0 6px, transparent 7px);
+      opacity: 0.6;
+      mix-blend-mode: screen;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 24px;
+      padding: 32px 28px 36px;
+      max-width: 420px;
+      width: 90%;
+      text-align: center;
+      box-shadow:
+        0 18px 40px rgba(255, 0, 102, 0.35),
+        0 0 0 1px rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      transform: translateY(0);
+      animation: floatCard 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatCard {
+      from {
+        transform: translateY(0);
+      }
+      to {
+        transform: translateY(-10px);
+      }
+    }
+
+    .emoji-big {
+      font-size: 3.5rem;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      color: #ff2f7c;
+      margin-bottom: 8px;
+    }
+
+    p.subtitle {
+      font-size: 0.98rem;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    .question {
+      font-size: 1.4rem;
+      color: #333;
+      margin-bottom: 26px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      position: relative;
+      height: 56px;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 600;
+      transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease,
+        color 0.2s ease;
+      will-change: transform, left, top;
+    }
+
+    #btnSi {
+      background: linear-gradient(135deg, #ff4b9f, #ff7ac4);
+      color: #fff;
+      box-shadow: 0 10px 20px rgba(255, 0, 102, 0.35);
+      position: relative;
+      z-index: 2;
+    }
+
+    #btnSi:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 14px 26px rgba(255, 0, 102, 0.45);
+    }
+
+    #btnNo {
+  background: #f0f0f0;
+  color: #333;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+  border: none;
+  cursor: pointer;
+  padding: 12px 26px;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  position: relative;   /* <- YA NO ES absolute */
+  transform: none;      /* <- importante para que inicie normal */
+}
+
+
+
+
+    /* Carta (modal) */
+    .carta-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+    }
+
+    .carta {
+      background: #fff9fd;
+      border-radius: 18px;
+      max-width: 540px;
+      width: 90%;
+      padding: 26px 22px 26px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+      transform: scale(0.8) translateY(40px);
+      opacity: 0;
+      transition:
+        opacity 0.35s ease,
+        transform 0.35s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .carta::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 0 0, rgba(255, 192, 203, 0.45) 0 40%, transparent 41%),
+        radial-gradient(circle at 100% 100%, rgba(255, 148, 193, 0.4) 0 45%, transparent 46%);
+      opacity: 0.75;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+
+    .carta-header {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      z-index: 1;
+    }
+
+    .carta-header h2 {
+      font-size: 1.4rem;
+      color: #ff2f7c;
+    }
+
+    .carta-body {
+      position: relative;
+      z-index: 1;
+      text-align: left;
+      font-size: 0.98rem;
+      color: #444;
+      line-height: 1.7;
+      max-height: 55vh;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .carta-body p + p {
+      margin-top: 10px;
+    }
+
+    .firma {
+      margin-top: 18px;
+      font-style: italic;
+      color: #ff2f7c;
+      text-align: right;
+    }
+
+    .btn-cerrar {
+      position: relative;
+      margin-top: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ff4b9f;
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 10px 20px rgba(255, 0, 102, 0.35);
+    }
+
+    .btn-cerrar:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 26px rgba(255, 0, 102, 0.45);
+    }
+
+    .floating-heart {
+      position: absolute;
+      font-size: 1.2rem;
+      pointer-events: none;
+      animation: floatUp 1.2s ease-out forwards;
+      z-index: 3;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-60px) scale(1.4);
+        opacity: 0;
+      }
+    }
+
+    .show {
+      display: flex;
+    }
+
+    .show .carta {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 24px 18px 28px;
+      }
+      h1 {
+        font-size: 1.5rem;
+      }
+      .question {
+        font-size: 1.2rem;
+      }
+      .buttons {
+        gap: 12px;
+      }
+      button {
+        padding: 10px 18px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay-hearts"></div>
+
+  <div class="container">
+    <div class="emoji-big">🥺💖</div>
+    <h1>Mi amor, necesito decirte algo...</h1>
+    <p class="subtitle">
+      Sé que me equivoqué, pero también sé que quiero arreglarlo contigo.  
+    </p>
+
+    <p class="question">¿Me perdonas? 🥺</p>
+
+    <div class="buttons">
+      <button id="btnSi">Sí, te perdono 💘</button>
+      <button id="btnNo">No 😒</button>
+    </div>
+  </div>
+
+  <!-- Carta -->
+  <div class="carta-overlay" id="cartaOverlay">
+    <div class="carta">
+      <div class="carta-header">
+        <h2>Para ti, mi persona favorita 💌</h2>
+      </div>
+      <div class="carta-body">
+        <p>
+          Antes que nada quiero decirte gracias por estar en mi vida.  
+          Cometí un error y no sabes cuánto me pesa saber que te hice sentir mal.
+        </p>
+        <p>
+          No quiero que esto sea solo un “perdóname” más, quiero que sea
+          una promesa: la de esforzarme cada día para ser alguien que te
+          merezca, alguien que cuide tu corazón como lo que es para mí:
+          lo más valioso que tengo.
+        </p>
+        <p>
+          Me encanta tu risa, tus enojos y hasta tus silencios.
+          Contigo todo tiene más sentido. No quiero un futuro donde tú no estés;
+          quiero seguir construyendo cosas bonitas a tu lado, incluso después de
+          los momentos difíciles.
+        </p>
+        <p>
+          Perdón por lo que te hice sentir, perdón si te fallé.  
+          Pero sobre todo, gracias por enseñarme, por tener paciencia  
+          y por seguir siendo tú: increíble, única y la persona que más quiero.
+        </p>
+        <p class="firma">
+          Con todo mi amor,  
+          <br />
+          <strong>Tu Gordo que no quiere perderte 💕</strong>
+        </p>
+      </div>
+      <button class="btn-cerrar" id="btnCerrarCarta">
+        Cerrar 💗
+      </button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
